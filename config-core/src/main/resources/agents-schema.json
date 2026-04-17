@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Configuration Schema",
+  "description": "Schema for defining agent configurations with MCP servers",
+  "type": "object",
+  "required": ["version", "agents"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URL to the JSON schema"
+    },
+    "version": {
+      "type": "string",
+      "description": "Configuration version",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "ai": {
+      "type": "object",
+      "description": "Global AI configuration",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["gemini", "openai", "anthropic", "custom"],
+          "default": "gemini"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model identifier"
+        },
+        "apiKey": {
+          "type": "string",
+          "description": "API key (can use environment variable syntax)"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 0.7
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "description": "Map of agent definitions",
+      "patternProperties": {
+        "^[a-z0-9-]+$": {
+          "type": "object",
+          "description": "Agent definition",
+          "required": ["description"],
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Agent description"
+            },
+            "mode": {
+              "type": "string",
+              "enum": ["primary", "subagent"],
+              "default": "subagent"
+            },
+            "model": {
+              "type": "string",
+              "description": "Model to use for this agent"
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2,
+              "default": 0.2
+            },
+            "systemPrompt": {
+              "type": "string",
+              "description": "System prompt for the agent"
+            },
+            "mcp": {
+              "type": "object",
+              "description": "MCP server configuration",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "servers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "url"],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Server identifier"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Server name"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "Server URL"
+                      },
+                      "transport": {
+                        "type": "string",
+                        "enum": ["streamable-http", "stdio", "sse"],
+                        "default": "streamable-http"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "ai": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash"
+  },
+  "agents": {
+    "test-agent": {
+      "description": "Agent de prueba",
+      "mode": "primary",
+      "model": "gemini-2.5-flash",
+      "temperature": 0.3,
+      "systemPrompt": "You are a test agent.",
+      "mcp": {
+        "enabled": true,
+        "servers": [
+          {
+            "name": "Test MCP Server",
+            "url": "http://localhost:9999"
+          }
+        ]
+      }
+    }
+  }
+}

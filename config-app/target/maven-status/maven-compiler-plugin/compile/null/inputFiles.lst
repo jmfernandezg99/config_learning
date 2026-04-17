@@ -1,0 +1,14 @@
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\dto\ApiKeyRequest.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\dto\ChatRequest.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\dto\ChatResponse.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\dto\ConfigResponse.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\dto\ReloadRequest.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\resource\AppResource.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\resource\ChatResource.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\resource\ConfigResource.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\service\AgentAssistant.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\service\AgentAssistantImpl.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\service\ChatService.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\service\ConfigReloadService.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\service\DynamicAgentFactory.java
+C:\Users\jmfernandezg\Downloads\config-learning\config-app\src\main\java\io\acme\app\service\DynamicConfigService.java

@@ -1,0 +1,10 @@
+io\acme\config\validator\JsonSchemaValidator$SchemaValidationException.class
+io\acme\config\model\McpConfig.class
+io\acme\config\model\McpServerConfig.class
+io\acme\config\validator\JsonSchemaValidator$ValidationResult.class
+io\acme\config\validator\JsonSchemaValidator.class
+io\acme\config\loader\JsonConfigLoader$ConfigLoadException.class
+io\acme\config\loader\JsonConfigLoader.class
+io\acme\config\converter\JsonToPropertiesConverter.class
+io\acme\config\model\AgentConfig.class
+io\acme\config\model\AgentDefinition.class

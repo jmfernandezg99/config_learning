@@ -1,0 +1,30 @@
+{
+  "$schema": "https://config-learning.io/agents-schema.json",
+  "version": "1.0",
+  "agent": {
+    "id": "main-assistant",
+    "name": "Main Assistant",
+    "description": "Asistente principal con herramientas MCP disponibles",
+    "mode": "primary",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.7,
+    "systemPrompt": "Eres un asistente util que puede usar herramientas MCP para ayudar al usuario. Cuando necesites informacion que requiera una herramienta, usala. Responde de forma clara y concisa.",
+    "mcp": {
+      "enabled": true,
+      "servers": [
+        {
+          "id": "code-explorer",
+          "name": "Code Explorer",
+          "url": "http://localhost:3001",
+          "type": "streamable-http"
+        },
+        {
+          "id": "github-api",
+          "name": "GitHub API",
+          "url": "http://localhost:3002",
+          "type": "streamable-http"
+        }
+      ]
+    }
+  }
+}

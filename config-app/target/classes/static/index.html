@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Config Learning - Dynamic Agent Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: white;
+            padding: 10px 20px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        .status-value {
+            color: #333;
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-ok {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: #ecf0f1;
+            padding: 0 20px;
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+            border-bottom: 2px solid #bdc3c7;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn:hover {
+            color: #2c3e50;
+            background: rgba(44, 62, 80, 0.05);
+        }
+
+        .tab-btn.active {
+            color: #3498db;
+            border-bottom-color: #3498db;
+            background: white;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            flex: 1;
+            overflow: hidden;
+            background: white;
+        }
+
+        .tab-pane {
+            display: none;
+            height: 100%;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .tab-pane.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Cards */
+        .card {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            color: #2c3e50;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-group textarea {
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Chat */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #fafafa;
+            margin-bottom: 15px;
+            min-height: 300px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 85%;
+        }
+
+        .message.user {
+            background: #3498db;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.agent {
+            background: #ecf0f1;
+            color: #333;
+        }
+
+        .message.error {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .message-meta {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* Agent List */
+        .agent-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .agent-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .agent-item:hover {
+            border-color: #3498db;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+        }
+
+        .agent-item.selected {
+            border-color: #3498db;
+            background: #e8f4fc;
+        }
+
+        .agent-item h3 {
+            font-size: 1rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .agent-item p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .agent-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+        }
+
+        .agent-meta span {
+            background: #ecf0f1;
+            padding: 2px 8px;
+            border-radius: 3px;
+            color: #555;
+        }
+
+        /* Properties Preview */
+        .config-preview {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* Messages */
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .column .card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .column .card h2 {
+            flex-shrink: 0;
+        }
+
+        .column .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        /* JSON Editor */
+        .json-editor {
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .json-editor textarea {
+            height: 100%;
+            min-height: 400px;
+        }
+
+        /* Loading dots animation */
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .thinking::after {
+            content: '...';
+            animation: dots 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Config Learning - Dynamic Agent Dashboard</h1>
+        <p>Proyecto de aprendizaje para carga dinámica de configuración de agentes MCP</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar">
+        <div class="status-item">
+            <span class="status-label">Configuración:</span>
+            <span id="statusConfig" class="status-badge status-warning">Cargando...</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Agentes:</span>
+            <span id="statusAgents" class="status-value">-</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">API Key:</span>
+            <span id="statusApiKey" class="status-badge status-warning">No configurada</span>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('config')">CONFIGURACIÓN</button>
+        <button class="tab-btn" onclick="switchTab('chat')">CHAT</button>
+        <button class="tab-btn" onclick="switchTab('advanced')">CONFIGURACIÓN AVANZADA</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Tab: Configuración -->
+        <div id="tab-config" class="tab-pane active">
+            <div class="two-columns">
+                <!-- Left: JSON Editor -->
+                <div class="column">
+                    <div class="card">
+                        <h2>Editor de Configuración JSON</h2>
+                        <div class="card-content">
+                            <div class="btn-group" style="margin-bottom: 15px;">
+                                <button class="btn btn-secondary" onclick="loadConfigJson()">Cargar</button>
+                                <button class="btn btn-success" onclick="reloadConfig()">Recargar</button>
+                                <button class="btn btn-primary" onclick="validateConfig()">Validar</button>
+                                <button class="btn btn-success" onclick="saveConfig()">Guardar y Aplicar</button>
+                            </div>
+                            <div class="json-editor">
+                                <textarea id="configJson" placeholder="JSON de configuración..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Properties Preview -->
+                <div class="column">
+                    <div class="card">
+                        <h2>Propiedades Generadas</h2>
+                        <div class="card-content">
+                            <div id="propertiesPreview" class="config-preview">
+                                Carga la configuración para ver las propiedades...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Chat -->
+        <div id="tab-chat" class="tab-pane">
+            <div class="card" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+                <h2>Chat con Agente MCP</h2>
+                <div class="form-group">
+                    <label for="selectedAgent">Agente Seleccionado</label>
+                    <select id="selectedAgent" onchange="selectAgent(this.value)">
+                        <option value="">-- Selecciona un agente --</option>
+                    </select>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message agent">
+                            Selecciona un agente y escribe un mensaje para comenzar.
+                            <div class="message-meta">Sistema</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." 
+                               onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button class="btn btn-primary" onclick="sendMessage()">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Configuración Avanzada -->
+        <div id="tab-advanced" class="tab-pane">
+            <div class="two-columns">
+                <!-- Left: API Key -->
+                <div class="column">
+                    <div class="card">
+                        <h2>Configurar API Key</h2>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label for="apiKey">Gemini API Key</label>
+                                <input type="password" id="apiKey" placeholder="Introduce tu API key de Gemini">
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-primary" onclick="setApiKey()">Guardar API Key</button>
+                                <button class="btn btn-danger" onclick="clearApiKey()">Limpiar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Lista de Agentes</h2>
+                        <div id="agentList">
+                            <div class="loading">Cargando agentes...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: MCP Servers Info -->
+                <div class="column">
+                    <div class="card">
+                        <h2>Estado de Servidores MCP</h2>
+                        <div id="mcpServersList">
+                            <p style="color: #666; text-align: center; padding: 20px;">
+                                Selecciona un agente para ver sus servidores MCP
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentAgents = [];
+        let selectedAgentName = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStatus();
+            loadAgents();
+            loadConfigJson();
+        });
+
+        // Switch tabs
+        function switchTab(tabName) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.tab-btn[onclick="switchTab('${tabName}')"]`).classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+
+        // Load system status
+        async function loadStatus() {
+            try {
+                const response = await fetch('/api/config/status');
+                const data = await response.json();
+
+                // Update status badges
+                const configBadge = document.getElementById('statusConfig');
+                configBadge.className = `status-badge ${data.loaded ? 'status-ok' : 'status-error'}`;
+                configBadge.textContent = data.loaded ? 'Cargada' : 'No cargada';
+
+                document.getElementById('statusAgents').textContent = data.agentCount;
+                
+                const apiKeyBadge = document.getElementById('statusApiKey');
+                if (data.hasApiKey) {
+                    apiKeyBadge.className = 'status-badge status-ok';
+                    apiKeyBadge.textContent = 'Configurada';
+                } else {
+                    apiKeyBadge.className = 'status-badge status-warning';
+                    apiKeyBadge.textContent = 'No configurada';
+                }
+            } catch (error) {
+                console.error('Error loading status:', error);
+            }
+        }
+
+        // Load agents list
+        async function loadAgents() {
+            try {
+                const response = await fetch('/api/config/agents');
+                if (!response.ok) {
+                    throw new Error('Configuration not loaded');
+                }
+                const agents = await response.json();
+                currentAgents = agents;
+
+                // Update tab badge
+                document.getElementById('statusAgents').textContent = agents.length;
+
+                // Update agent list in advanced tab
+                const agentListHtml = agents.length === 0
+                    ? '<p>No hay agentes configurados</p>'
+                    : `<div class="agent-list">${agents.map(agent => `
+                        <div class="agent-item ${agent.name === selectedAgentName ? 'selected' : ''}" 
+                             onclick="selectAgent('${agent.name}')">
+                            <h3>${agent.name}</h3>
+                            <p>${agent.description || 'Sin descripción'}</p>
+                            <div class="agent-meta">
+                                <span>${agent.mode || 'chat'}</span>
+                                <span>${agent.model}</span>
+                                <span>Temp: ${agent.temperature}</span>
+                                ${agent.hasMcpServers ? `<span>MCP: ${agent.mcpServerCount} servers</span>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}</div>`;
+
+                document.getElementById('agentList').innerHTML = agentListHtml;
+
+                // Update select dropdown in chat tab
+                const selectHtml = '<option value="">-- Selecciona un agente --</option>' +
+                    agents.map(a => `<option value="${a.name}">${a.name}</option>`).join('');
+                document.getElementById('selectedAgent').innerHTML = selectHtml;
+
+                // Update MCP servers info
+                updateMcpServersList();
+
+            } catch (error) {
+                document.getElementById('agentList').innerHTML = `
+                    <div class="error-message">
+                        Error al cargar agentes: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Update MCP servers list
+        function updateMcpServersList() {
+            const container = document.getElementById('mcpServersList');
+            
+            if (!selectedAgentName) {
+                container.innerHTML = `
+                    <p style="color: #666; text-align: center; padding: 20px;">
+                        Selecciona un agente para ver sus servidores MCP
+                    </p>
+                `;
+                return;
+            }
+
+            const agent = currentAgents.find(a => a.name === selectedAgentName);
+            if (!agent || !agent.hasMcpServers) {
+                container.innerHTML = `
+                    <p style="color: #666; text-align: center; padding: 20px;">
+                        Este agente no tiene servidores MCP configurados
+                    </p>
+                `;
+                return;
+            }
+
+            // We need to get MCP server details from the full config
+            // For now, show a placeholder
+            container.innerHTML = `
+                <p style="color: #666; text-align: center; padding: 20px;">
+                    ${agent.mcpServerCount} servidor(es) MCP configurado(s)
+                </p>
+            `;
+        }
+
+        // Select agent
+        function selectAgent(name) {
+            selectedAgentName = name;
+            
+            // Update select dropdown
+            document.getElementById('selectedAgent').value = name;
+
+            // Update visual selection in agent list
+            document.querySelectorAll('.agent-item').forEach(item => {
+                item.classList.remove('selected');
+                if (item.querySelector('h3').textContent === name) {
+                    item.classList.add('selected');
+                }
+            });
+
+            // Update MCP servers list
+            updateMcpServersList();
+
+            // Switch to chat tab
+            switchTab('chat');
+
+            // Clear chat and show selection
+            document.getElementById('chatMessages').innerHTML = `
+                <div class="message agent">
+                    Agente <strong>${name}</strong> seleccionado. Escribe un mensaje para comenzar.
+                    <div class="message-meta">Sistema</div>
+                </div>
+            `;
+        }
+
+        // Load configuration JSON
+        async function loadConfigJson() {
+            try {
+                const response = await fetch('/api/config/json');
+                if (response.ok) {
+                    const json = await response.text();
+                    document.getElementById('configJson').value = JSON.stringify(JSON.parse(json), null, 2);
+                }
+            } catch (error) {
+                console.log('No se pudo cargar el JSON de configuración');
+            }
+
+            // Also load properties
+            loadProperties();
+        }
+
+        // Load properties preview
+        async function loadProperties() {
+            try {
+                const response = await fetch('/api/config/properties');
+                if (response.ok) {
+                    const props = await response.json();
+                    const propsText = Object.entries(props)
+                        .map(([k, v]) => `${k}=${v}`)
+                        .join('\n');
+                    document.getElementById('propertiesPreview').textContent = propsText || 'Sin propiedades';
+                }
+            } catch (error) {
+                document.getElementById('propertiesPreview').textContent = 'Error al cargar propiedades';
+            }
+        }
+
+        // Set API Key
+        async function setApiKey() {
+            const apiKey = document.getElementById('apiKey').value;
+            if (!apiKey) {
+                showMessage('Por favor, introduce una API key', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/config/apikey', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ apiKey })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('API Key configurada correctamente', 'success');
+                    document.getElementById('apiKey').value = '';
+                    loadStatus();
+                } else {
+                    showMessage('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Clear API Key
+        async function clearApiKey() {
+            try {
+                const response = await fetch('/api/config/apikey', {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('API Key eliminada', 'success');
+                    loadStatus();
+                }
+            } catch (error) {
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Reload configuration
+        async function reloadConfig() {
+            try {
+                const response = await fetch('/api/config/reload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('Configuración recargada correctamente', 'success');
+                    loadStatus();
+                    loadAgents();
+                    loadConfigJson();
+                } else {
+                    showMessage('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Validate configuration
+        async function validateConfig() {
+            const json = document.getElementById('configJson').value;
+
+            try {
+                const response = await fetch('/api/config/validate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ json })
+                });
+                const data = await response.json();
+
+                if (data.valid) {
+                    showMessage('Configuración válida', 'success');
+                } else {
+                    showMessage('Error de validación: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Save configuration
+        async function saveConfig() {
+            const json = document.getElementById('configJson').value;
+
+            try {
+                const response = await fetch('/api/config/reload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ json })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('Configuración guardada y aplicada', 'success');
+                    loadStatus();
+                    loadAgents();
+                } else {
+                    showMessage('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        // Send chat message
+        async function sendMessage() {
+            const message = document.getElementById('chatInput').value.trim();
+            const agent = document.getElementById('selectedAgent').value;
+
+            if (!message) {
+                return;
+            }
+
+            if (!agent) {
+                showMessage('Por favor, selecciona un agente primero', 'error');
+                return;
+            }
+
+            // Add user message to chat
+            const chatDiv = document.getElementById('chatMessages');
+            chatDiv.innerHTML += `
+                <div class="message user">
+                    ${escapeHtml(message)}
+                    <div class="message-meta">Tú</div>
+                </div>
+            `;
+
+            document.getElementById('chatInput').value = '';
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+
+            // Show loading
+            chatDiv.innerHTML += `
+                <div class="message agent" id="loadingMessage">
+                    Pensando<span class="thinking"></span>
+                    <div class="message-meta">${agent}</div>
+                </div>
+            `;
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+
+            try {
+                const response = await fetch(`/api/chat/${agent}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                const data = await response.json();
+
+                // Remove loading message
+                document.getElementById('loadingMessage')?.remove();
+
+                if (data.success) {
+                    chatDiv.innerHTML += `
+                        <div class="message agent">
+                            ${escapeHtml(data.reply)}
+                            <div class="message-meta">${data.agent} · ${data.model}</div>
+                        </div>
+                    `;
+                } else {
+                    chatDiv.innerHTML += `
+                        <div class="message error">
+                            Error: ${data.error}
+                            <div class="message-meta">${agent}</div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('loadingMessage')?.remove();
+                chatDiv.innerHTML += `
+                    <div class="message error">
+                        Error de conexión: ${error.message}
+                        <div class="message-meta">${agent}</div>
+                    </div>
+                `;
+            }
+
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+        }
+
+        // Show temporary message
+        function showMessage(text, type) {
+            const msg = document.createElement('div');
+            msg.className = type === 'error' ? 'error-message' : 'success-message';
+            msg.textContent = text;
+            msg.style.position = 'fixed';
+            msg.style.top = '20px';
+            msg.style.right = '20px';
+            msg.style.zIndex = '1000';
+            msg.style.maxWidth = '300px';
+            document.body.appendChild(msg);
+
+            setTimeout(() => msg.remove(), 3000);
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
